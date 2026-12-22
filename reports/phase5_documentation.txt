@@ -1,0 +1,219 @@
+# Phase 5 — Model Optimization & Interpretation
+
+## 1. Objective
+
+The objective of this phase was to improve the selected baseline model, understand its behaviour, interpret the contribution of individual features, and identify a suitable classification threshold based on business requirements.
+
+Logistic Regression was selected as the provisional champion following the initial model evaluation because of its competitive performance, relatively small generalization gap, and interpretability.
+
+## 2. Hyperparameter Optimization
+
+GridSearchCV was used to optimize the Logistic Regression pipeline.
+
+The search explored different combinations of:
+
+- Regularization strength (`C`)
+- Regularization penalty (`L1`, `L2`)
+- Solver (`liblinear`, `saga`)
+
+A five-fold StratifiedKFold cross-validation strategy was used. Model selection was performed using F1-score, with `Yes` treated as the positive class.
+
+### Best configuration
+
+| Parameter | Selected value |
+|---|---|
+| C | 26 |
+| Penalty | L1 |
+| Solver | saga |
+| Maximum iterations | 1000 |
+| Best cross-validation F1 | 0.5974 |
+
+The optimized model achieved an F1-score of approximately 0.5974, compared with 0.5929 for the baseline Logistic Regression model.
+
+This represents an improvement of approximately 0.0045 in absolute F1-score.
+
+The search also found several configurations with equivalent displayed performance. Therefore, the selected configuration should be viewed as a strong candidate rather than a uniquely optimal solution.
+
+## 3. Optimized Model Evaluation
+
+The optimized model was evaluated using five-fold cross-validation on the training dataset.
+
+| Metric | Mean | Standard Deviation |
+|---|---:|---:|
+| F1-score | 0.5974 | 0.0288 |
+| Precision | 0.6552 | 0.0269 |
+| Recall | 0.5498 | 0.0378 |
+| ROC-AUC | 0.8463 | 0.0129 |
+| Average Precision | 0.6600 | 0.0186 |
+
+### Comparison with Baseline Logistic Regression
+
+| Metric | Baseline | Optimized |
+|---|---:|---:|
+| F1-score | 0.5929 | 0.5974 |
+| Precision | 0.6533 | 0.6552 |
+| Recall | 0.5438 | 0.5498 |
+| ROC-AUC | 0.8462 | 0.8463 |
+| Average Precision | 0.6615 | 0.6600 |
+
+The optimization produced modest improvements in F1-score, precision, and recall. ROC-AUC remained almost unchanged, while Average Precision decreased slightly.
+
+This indicates that hyperparameter tuning improved the model's default-threshold classification performance only marginally. It did not substantially improve its ability to rank customers by churn risk.
+
+## 4. Feature Interpretation
+
+The optimized Logistic Regression model was examined using its learned coefficients.
+
+The most influential coefficients included:
+
+| Feature | Coefficient |
+|---|---:|
+| MonthlyCharges | -2.3084 |
+| InternetService_Fiber optic | +1.6597 |
+| tenure | -1.2889 |
+| InternetService_DSL | -1.0489 |
+| MultipleLines_No phone service | -0.9559 |
+| StreamingMovies_Yes | +0.8036 |
+| StreamingTV_Yes | +0.8034 |
+| Contract_Month-to-month | +0.6990 |
+| Contract_Two year | -0.6801 |
+
+### Interpretation
+
+- Positive coefficients increase the model's estimated log-odds of predicting churn.
+- Negative coefficients decrease the estimated log-odds of predicting churn.
+- Numerical features were standardized, so their coefficients represent changes associated with a one-standard-deviation increase.
+- One-hot encoded categorical features represent category effects relative to their respective reference categories.
+
+The results indicate that tenure, internet service type, contract type, and monthly charges contribute to the model's churn predictions.
+
+An important observation was the negative coefficient for MonthlyCharges, despite the earlier exploratory analysis showing higher average monthly charges among churned customers.
+
+This is not necessarily contradictory. Logistic Regression estimates conditional relationships while accounting for other variables simultaneously. Correlations between features can change the direction and magnitude of individual coefficients.
+
+These coefficients represent model associations, not causal relationships.
+
+## 5. L1 Regularization and Feature Sparsity
+
+The optimized model used L1 regularization.
+
+Out of 40 encoded features:
+
+- Total coefficients: 40
+- Zero coefficients: 8
+- Non-zero coefficients: 32
+
+Therefore, 20% of the encoded feature coefficients were reduced to zero.
+
+This demonstrates the sparsity introduced by L1 regularization.
+
+However, a zero coefficient does not automatically establish that the corresponding original feature is irrelevant. Correlations between variables and the one-hot encoding representation can influence how coefficients are distributed.
+
+## 6. Classification Threshold Analysis
+
+The default classification threshold of 0.50 was investigated to understand its effect on precision and recall.
+
+Out-of-fold predictions were generated using five-fold cross-validation on the training dataset.
+
+The following results were observed:
+
+| Threshold | Precision | Recall | F1-score |
+|---:|---:|---:|---:|
+| 0.30 | 0.5392 | 0.7686 | 0.6338 |
+| 0.35 | 0.5701 | 0.7184 | 0.6357 |
+| 0.40 | 0.5928 | 0.6622 | 0.6256 |
+| 0.45 | 0.6227 | 0.6027 | 0.6125 |
+| 0.50 | 0.6550 | 0.5498 | 0.5978 |
+| 0.55 | 0.6900 | 0.4870 | 0.5710 |
+| 0.60 | 0.7146 | 0.3987 | 0.5118 |
+| 0.65 | 0.7545 | 0.3084 | 0.4378 |
+| 0.70 | 0.7829 | 0.2147 | 0.3370 |
+
+### Observations
+
+Lowering the threshold increases recall because more customers are classified as potential churners. However, this also increases false positives and reduces precision.
+
+Increasing the threshold has the opposite effect: precision increases, but recall decreases.
+
+Among the tested thresholds, 0.35 produced the highest F1-score of approximately 0.6357.
+
+It also achieved a recall of approximately 0.7184, meaning the model identified a larger proportion of actual churners than it did at the default threshold.
+
+Therefore, 0.35 was selected as the provisional threshold for the business-cost analysis.
+
+## 7. Business Cost Analysis
+
+To understand the practical implications of threshold selection, an illustrative business-cost scenario was constructed.
+
+The following assumptions were used:
+
+| Business factor | Assumed cost |
+|---|---:|
+| Retention outreach per contacted customer | ₹500 |
+| Potential contribution loss per missed churner | ₹5,000 |
+
+Under these assumptions, missing a potential churner carries ten times the cost of contacting a customer who would not have churned.
+
+### Cost comparison
+
+The confusion matrices from the out-of-fold predictions were used to estimate costs.
+
+| Threshold | TN | FP | FN | TP | FP Cost | FN Cost | Total Cost |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0.35 | 3329 | 810 | 421 | 1074 | ₹405,000 | ₹2,105,000 | ₹2,510,000 |
+| 0.50 | 3706 | 433 | 673 | 822 | ₹216,500 | ₹3,365,000 | ₹3,581,500 |
+
+### Business interpretation
+
+At a threshold of 0.35, the model identifies more actual churners, reducing the number of missed churners.
+
+Although this results in more false positives and therefore higher outreach costs, the reduction in estimated missed-churner costs outweighs the additional outreach expenditure.
+
+Under the assumed cost structure:
+
+- Estimated total cost at threshold 0.35: ₹25.10 lakh.
+- Estimated total cost at threshold 0.50: ₹35.815 lakh.
+- Estimated cost difference: ₹10.715 lakh.
+- Estimated reduction: approximately 29.9%.
+
+Consequently, a threshold of 0.35 is the more attractive provisional business decision under the assumed 10:1 cost ratio.
+
+**Important limitation:** These costs are illustrative estimates based on hypothetical assumptions. They are not actual company savings or independently validated financial outcomes. Real deployment would require actual retention campaign costs, customer contribution values, and campaign effectiveness data.
+
+## 8. Final Phase 5 Conclusions
+
+The optimization and interpretation phase produced the following findings:
+
+1. Logistic Regression remained a competitive model after hyperparameter optimization.
+2. L1 regularization introduced sparsity by reducing eight encoded feature coefficients to zero.
+3. Feature coefficients provided insight into the relationships learned by the model, while also highlighting the importance of interpreting correlated features carefully.
+4. Threshold adjustment demonstrated a clear precision-recall trade-off.
+5. A threshold of 0.35 achieved the highest F1-score among the tested thresholds.
+6. Under the illustrative business-cost assumptions, threshold 0.35 produced a lower estimated total cost than the default threshold of 0.50.
+
+### Final Model Decision
+
+The optimized Logistic Regression model is retained as the provisional model for the next phase.
+
+The selected configuration is:
+
+- Algorithm: Logistic Regression
+- Regularization: L1
+- C: 26
+- Solver: saga
+- Provisional classification threshold: 0.35
+
+The model offers a reasonable balance between predictive performance, interpretability, and business-oriented decision-making.
+
+### Methodological Limitations
+
+The following limitations must be considered:
+
+- The same cross-validation folds were reused during hyperparameter exploration, potentially introducing selection optimism.
+- The threshold was explored and assessed using the same out-of-fold predictions, so its reported performance may be optimistic.
+- The test dataset was previously examined during earlier model comparisons and should not be treated as an untouched final evaluation set.
+- The financial cost assumptions are hypothetical and require validation using real business data.
+
+A more rigorous performance estimate could be obtained through nested cross-validation or a newly reserved independent evaluation dataset.
+
+This phase completes model optimization and interpretation. The next phase will focus on translating churn predictions into actionable business intelligence and retention strategies.

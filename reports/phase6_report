@@ -1,0 +1,435 @@
+# Customer Churn Prediction & Decision Intelligence System
+## Phase 6 — Business Intelligence & Decision Analysis
+
+### 1. Executive Summary
+
+The objective of this phase was to translate customer churn predictions into actionable business insights and retention decisions.
+
+Rather than simply identifying customers likely to churn, the analysis focused on understanding customer risk profiles, designing targeted retention strategies, and prioritizing customers under limited campaign resources.
+
+The analysis identified a high-risk customer segment characterized by month-to-month contracts, shorter tenure, higher monthly charges, fiber-optic internet subscriptions, electronic-check payments, and lack of technical support.
+
+A preliminary revenue-and-risk-based prioritization mechanism was developed to rank customers for retention campaigns.
+
+The results demonstrate how predictive modelling can support business decision-making, although actual campaign effectiveness and profitability require further validation.
+
+---
+
+### 2. Customer Risk Segmentation
+
+Customers were divided into three risk categories using predicted churn probabilities.
+
+| Risk Category | Probability Range |
+|---|---|
+| Low | Below 30% |
+| Medium | 30%–60% |
+| High | Above 60% |
+
+#### Segment Distribution
+
+| Risk Category | Customers | Percentage |
+|---|---:|---:|
+| Low | 3,504 | 62.19% |
+| Medium | 1,300 | 23.07% |
+| High | 830 | 14.73% |
+| **Total** | **5,634** | **100%** |
+
+#### Observed Historical Churn Rates
+
+| Risk Category | Actual Churn Rate |
+|---|---:|
+| Low | 9.70% |
+| Medium | 42.69% |
+| High | 72.29% |
+
+The observed churn rate increases consistently across the three risk categories.
+
+This indicates that the model's predictions provide a useful basis for separating customers into different risk groups.
+
+**Methodological limitation:** These segment statistics were calculated using predictions on the same training observations used to fit the model. Consequently, the observed separation may be optimistic and should not be interpreted as independently validated performance.
+
+---
+
+### 3. High-Risk Customer Profiling
+
+The high-risk segment was investigated to identify its dominant customer characteristics.
+
+#### 3.1 Contract Type
+
+- 100% of the high-risk segment had month-to-month contracts.
+- No high-risk customers in this training analysis had one-year or two-year contracts.
+
+This suggests that customers without longer-term contractual commitments represent an important retention priority.
+
+#### 3.2 Customer Tenure
+
+| Statistic | High-Risk Segment |
+|---|---:|
+| Mean tenure | 9.27 months |
+| Median tenure | 6 months |
+
+The segment is concentrated around relatively early customer lifecycles.
+
+#### 3.3 Internet Service
+
+- Fiber optic: 93.86%
+- DSL: 6.14%
+- No internet service: 0%
+
+Fiber-optic customers formed the overwhelming majority of the high-risk segment.
+
+#### 3.4 Monthly Charges
+
+| Statistic | High-Risk Segment |
+|---|---:|
+| Mean monthly charges | 82.68 |
+| Median monthly charges | 84.60 |
+
+The high-risk segment also showed higher monthly charges than the low-risk segment, whose average monthly charges were 57.57.
+
+#### 3.5 Payment Method
+
+| Payment Method | High-Risk Segment Composition |
+|---|---:|
+| Electronic check | 83.01% |
+| Mailed check | 7.71% |
+| Credit card (automatic) | 4.70% |
+| Bank transfer (automatic) | 4.58% |
+
+Electronic-check users represented the largest payment-method group.
+
+#### 3.6 Technical Support
+
+| Technical Support | High-Risk Segment Composition |
+|---|---:|
+| No | 94.82% |
+| Yes | 5.18% |
+| No internet service | 0% |
+
+A lack of technical support was another prominent characteristic.
+
+#### High-Risk Customer Profile Summary
+
+The typical characteristics of this segment include:
+
+- Month-to-month contractual arrangement.
+- Relatively short customer tenure.
+- Fiber-optic internet subscription.
+- Higher monthly charges.
+- Electronic-check payment.
+- No subscribed technical support.
+
+These are aggregate segment characteristics. They do not establish that every individual high-risk customer has all these attributes simultaneously.
+
+Furthermore, these associations do not establish causation.
+
+---
+
+### 4. Retention Strategy Design
+
+Four targeted retention strategies were developed from the customer profiling analysis.
+
+#### Strategy 1: Month-to-Month Early-Tenure Customers
+
+**Identified opportunity:** Customers with limited contractual commitment and relatively short tenure.
+
+**Proposed intervention:**
+
+- Offer incentives to migrate to one-year contracts.
+- Consider temporary discounts, such as a 15% discount for the first six months.
+- Offer service upgrades or additional benefits.
+- Review upfront switching costs and remove unnecessary barriers.
+
+**Business rationale:**
+
+Encouraging longer-term commitment may improve customer retention and revenue predictability.
+
+**Evaluation metrics:**
+
+- Contract conversion rate.
+- Three-month and six-month retention.
+- Contribution margin after discounts.
+- Cost per successfully retained customer.
+
+Discounts should be tested rather than automatically applied, as excessive incentives may reduce profitability.
+
+#### Strategy 2: High-Risk Fiber-Optic Customers
+
+**Identified opportunity:** Fiber-optic customers represented 93.86% of the high-risk segment.
+
+**Proposed intervention:**
+
+- Conduct proactive connectivity and performance assessments.
+- Introduce automated speed, latency, and connectivity diagnostics.
+- Provide proactive outage notifications.
+- Offer priority troubleshooting.
+- Review customer plans and billing transparency.
+- Arrange technician visits when necessary.
+
+**Business rationale:**
+
+Technical performance, service quality, and perceived value may contribute to customer dissatisfaction.
+
+However, the dataset does not contain detailed outage records or complaint histories. These potential causes must be investigated rather than assumed.
+
+**Evaluation metrics:**
+
+- Support resolution rate.
+- Repeat complaint frequency.
+- Customer satisfaction.
+- Three-month and six-month retention.
+
+#### Strategy 3: Electronic-Check Customers
+
+**Identified opportunity:** Electronic-check users represented 83.01% of the high-risk segment.
+
+**Proposed intervention:**
+
+- Encourage voluntary adoption of automatic payment methods.
+- Offer limited incentives for automatic payment adoption.
+- Provide convenient payment reminders.
+- Improve billing transparency and payment experience.
+
+**Business rationale:**
+
+Manual payment processes may create additional friction or recurring opportunities for customers to reconsider their subscriptions.
+
+This is a hypothesis, not a proven causal relationship.
+
+**Evaluation metrics:**
+
+- Automatic payment adoption.
+- Payment failure rates.
+- Customer retention.
+- Incentive expenditure.
+- Incremental contribution margin.
+
+Customers should retain freedom of payment choice.
+
+#### Strategy 4: Customers Without Technical Support
+
+**Identified opportunity:** 94.82% of the high-risk segment did not have subscribed technical support.
+
+**Proposed intervention:**
+
+Introduce a complimentary initial technical service assessment.
+
+The assessment could include:
+
+- Internet speed and latency testing.
+- Router and connectivity diagnostics.
+- Wi-Fi coverage assessment.
+- Configuration and firmware checks.
+- Identification and resolution of technical issues.
+- A service report with recommendations.
+
+**Business rationale:**
+
+Providing useful support early in the customer lifecycle may improve customer experience and build trust.
+
+The service should provide genuine value rather than functioning as a sales pitch.
+
+**Evaluation metrics:**
+
+- Service assessment completion.
+- Issues identified and resolved.
+- Customer satisfaction.
+- Subsequent support engagement.
+- Three-month and six-month retention.
+
+---
+
+### 5. Campaign Prioritization
+
+#### 5.1 Business Objective
+
+A company cannot necessarily contact every customer identified as potentially at risk.
+
+Campaign resources are limited, so the system needs to rank customers based on both churn risk and relative revenue contribution.
+
+The objective is to prioritize customers who combine:
+
+1. Higher predicted churn probability.
+2. Higher monthly charges.
+
+#### 5.2 Initial Priority Score
+
+A preliminary scoring mechanism was developed.
+
+**Revenue Score:**
+
+Revenue Score = (Monthly Charges − Minimum Charges) / (Maximum Charges − Minimum Charges)
+
+**Priority Score:**
+
+Priority Score = Churn Probability × Revenue Score
+
+The revenue score is a normalized relative measure between 0 and 1.
+
+The resulting priority score is a screening heuristic, not a measure of expected profit.
+
+#### 5.3 Top 10% Priority Segment
+
+The top 10% of customers consisted of 563 customers.
+
+| Metric | Result |
+|---|---:|
+| Customers selected | 563 |
+| Average monthly charges | 93.304 |
+| Average churn probability | 69.7% |
+| Average tenure | 14.394 months |
+| Month-to-month contracts | 563 |
+
+All customers in this selected segment had month-to-month contracts.
+
+This indicates that the prioritization mechanism concentrated on customers with higher monthly charges and elevated predicted churn risk.
+
+#### 5.4 Simulated 100-Customer Campaign
+
+A campaign capacity of 100 customers was simulated by selecting the highest-ranked customers.
+
+| Metric | Result |
+|---|---:|
+| Selected customers | 100 |
+| Average monthly charges | 98.413 |
+| Average predicted churn probability | 77.6% |
+| Average priority score | 0.618 |
+| Combined monthly charges | 9,841.30 |
+
+The combined monthly charges represent the monthly billing amount associated with the selected customers. They should not be interpreted as guaranteed revenue loss.
+
+#### 5.5 Comparison with the Overall Dataset
+
+| Metric | Top 100 | Entire Training Dataset |
+|---|---:|---:|
+| Average monthly charges | 98.413 | 64.930 |
+| Average predicted churn probability | 77.6% | 26.5% |
+
+The selected customers had:
+
+- Approximately 51.6% higher average monthly charges.
+- Approximately 2.93 times the average predicted churn probability.
+
+This demonstrates that the ranking concentrated customers with relatively high monthly charges and elevated predicted churn risk.
+
+#### 5.6 Historical Churn Concentration
+
+The historical outcomes of the selected customers were examined.
+
+| Outcome | Customers | Percentage |
+|---|---:|---:|
+| Actually churned | 84 | 84% |
+| Did not churn | 16 | 16% |
+| **Total** | **100** | **100%** |
+
+The top 100 contained 84 customers who historically churned.
+
+Across the complete training dataset:
+
+| Metric | Count |
+|---|---:|
+| Total historical churners | 1,495 |
+| Historical churners selected | 84 |
+| Historical churners not selected | 1,411 |
+
+**Churn Capture Rate:**
+
+Churn Capture Rate = (Selected Historical Churners / Total Historical Churners) × 100
+
+= (84 / 1,495) × 100
+
+= **5.62%**
+
+The shortlist therefore captured 5.62% of all historical churners while selecting approximately 1.78% of the training population.
+
+This illustrates a trade-off between concentration and coverage:
+
+- The selected customers had a high historical churn rate.
+- The campaign captured only a small proportion of all historical churners.
+
+A larger campaign could increase coverage, although its marginal effectiveness and cost would need to be evaluated.
+
+**Important limitation:** These campaign statistics are calculated using in-sample model predictions. They are exploratory and must not be presented as independently validated future campaign results.
+
+---
+
+### 6. Business Recommendations
+
+Based on the analysis, the following recommendations are proposed:
+
+1. Prioritize customers with high predicted churn risk and relatively high monthly charges when campaign capacity is limited.
+2. Give special attention to month-to-month customers, particularly those in their early customer lifecycle.
+3. Investigate service quality and technical support needs among high-risk fiber-optic customers.
+4. Experiment with payment convenience incentives for electronic-check users.
+5. Introduce proactive technical assessments for customers without subscribed technical support.
+6. Evaluate campaign success using actual incremental retention and contribution margin, rather than the number of customers contacted or contract conversions alone.
+
+#### Future Campaign Evaluation
+
+Retention strategies should be tested through controlled experiments.
+
+Where feasible, randomly assign eligible customers to treatment and control groups.
+
+Measure:
+
+- Incremental retention.
+- Incremental contribution margin.
+- Cost per incremental customer retained.
+- Three-month and six-month retention.
+- Customer satisfaction.
+
+This would help distinguish customers who would have stayed anyway from customers whose retention was genuinely influenced by an intervention.
+
+---
+
+### 7. Limitations and Future Improvements
+
+The current analysis has several limitations.
+
+**1. In-sample risk segmentation**
+
+Risk segmentation and campaign analysis use training observations that were also used to fit the model. This can produce optimistic results.
+
+**2. No treatment-effect information**
+
+The dataset does not record the outcomes of historical retention campaigns. Therefore, the system cannot determine which intervention is most likely to save an individual customer.
+
+**3. No actual customer profitability data**
+
+Monthly charges are not equivalent to contribution margin or profit. Operational costs, service costs, acquisition costs, and customer lifetime value are unavailable.
+
+**4. No actual remaining contract duration**
+
+The available contract category and customer tenure do not establish the customer's current contract age or remaining contractual commitment. Therefore, actual remaining contractual revenue cannot be calculated reliably.
+
+**5. Hypothetical campaign economics**
+
+The financial assumptions explored earlier are illustrative rather than company-verified values.
+
+#### Future Improvements
+
+- Validate customer segmentation using independent or out-of-fold predictions.
+- Collect historical campaign treatment and outcome data.
+- Introduce uplift modelling to estimate incremental intervention effectiveness.
+- Incorporate customer contribution margin and retention costs.
+- Develop more realistic campaign budget optimization.
+- Monitor prediction quality and customer behaviour over time.
+
+---
+
+### 8. Final Conclusion
+
+Phase 6 transformed the customer churn prediction model into an initial decision-support framework.
+
+The analysis moved beyond predicting whether a customer might churn and investigated:
+
+- Which customer segments face elevated churn risk.
+- What characteristics are common among high-risk customers.
+- Which retention strategies could address potential customer needs.
+- How customers can be prioritized when campaign resources are constrained.
+
+The preliminary campaign prioritization mechanism successfully concentrated customers with higher monthly charges and higher predicted churn probabilities.
+
+However, the current system should be regarded as an exploratory business intelligence and decision-support prototype, not a proven retention optimization platform.
+
+The next stage of development should focus on independent validation, intervention-effectiveness measurement, actual profitability, and production-grade implementation.
